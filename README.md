@@ -1,83 +1,74 @@
-# Driver Drowsiness Detection System
+# Real-Time Driver Drowsiness Detection System
 
-Real-time driver drowsiness detection using OpenCV, MediaPipe Face Mesh, and a browser-based MediaPipe demo.
-
-## Live Demo
-
-Try the browser version here:
-
-https://hargunsiingh.github.io/driver-drowsiness-detection/
-
-The live demo runs fully in the browser. Camera frames stay on the user's device and are processed client-side with MediaPipe face landmarks.
+A computer-vision project that monitors facial activity through a camera and detects signs associated with driver fatigue. The repository includes a Python desktop application and browser-based demo source files.
 
 ## Features
 
-| Feature | How it works |
-|---|---|
-| Eye Closure Detection | Calculates Eye Aspect Ratio (EAR) from 6 landmarks per eye |
-| Yawn Detection | Calculates Mouth Aspect Ratio (MAR) from lip landmarks |
-| Head Tilt Detection | Tracks face orientation changes across consecutive frames |
-| Desktop Audio Alarm | Two-tone pulsing alert via pygame in the Python app |
-| Visual Alerts | Green/yellow/red state indicators, overlay landmarks, and warning display |
-| Face Mesh Overlay | Live wireframe showing face oval, eye, and mouth outlines |
+- Face landmark tracking with MediaPipe
+- Eye closure monitoring using Eye Aspect Ratio (EAR)
+- Yawn detection using Mouth Aspect Ratio (MAR)
+- Head-position monitoring
+- Visual status indicators and warning messages
+- Audio alerts in the Python application
 
-## Browser Demo
+## Tech Stack
 
-The deployable demo is a static site:
+- Python
+- OpenCV
+- MediaPipe
+- NumPy
+- Pygame
+- HTML, CSS, and JavaScript (browser demo)
 
-```text
-index.html
-styles.css
-app.js
-face_landmarker.task
-```
+## Run the Python Application
 
-It can be hosted on GitHub Pages without a backend because webcam access and model inference happen in the visitor's browser.
+### Prerequisites
 
-## Python Requirements
+- Python 3.8 or later
+- A working webcam
 
-- Python 3.8+
-- Webcam
-
-## Python Setup
+### Setup
 
 ```bash
+git clone https://github.com/PulyalaAjay/Real-Time-Drowsiness-Detection.git
+cd Real-Time-Drowsiness-Detection
 pip install -r requirements.txt
-```
-
-## Python Usage
-
-```bash
 python main.py
 ```
 
-- Green border: driver is awake
-- Yellow border: warning, such as yawning or brief eye closure
-- Red border + alarm: drowsy, such as prolonged eye closure or multiple fatigue indicators
-- Press `q` to quit
+Press `q` to quit the application.
 
-## Configuration
+## Run the Browser Demo Locally
 
-Thresholds can be tuned in `detector.py`:
+The repository also contains `index.html`, `styles.css`, and `app.js` for a browser-based version.
 
-| Parameter | Default | Description |
-|---|---|---|
-| `EAR_THRESHOLD` | 0.22 | EAR below this means eyes closed |
-| `MAR_THRESHOLD` | 0.75 | MAR above this means yawning |
-| `HEAD_TILT_THRESHOLD` | 30 deg | Pitch above this means head drooping in the Python app |
-| `CONSEC_FRAMES_DROWSY` | 20 | Frames of eye closure before drowsy alert |
+1. Open the project directory in a local development environment.
+2. Serve the directory using a local HTTP server (for example, VS Code Live Server).
+3. Open the local address in a modern browser and allow camera access.
+
+Camera access generally requires localhost or a secure HTTPS origin. The browser demo source is included in this repository; no third-party demo URL is presented as the project's own deployment.
 
 ## Project Structure
 
 ```text
-driver-drowsiness-detection/
-|-- index.html            # Browser demo entry point
-|-- styles.css            # Browser demo styling
-|-- app.js                # Browser demo detection logic
-|-- main.py               # Python entry point: webcam loop and UI
-|-- detector.py           # Python detection engine
-|-- alert.py              # Python audio alarm manager
-|-- face_landmarker.task  # MediaPipe model
-|-- requirements.txt      # Python dependencies
-`-- README.md
+index.html             Browser demo entry point
+styles.css             Browser demo styling
+app.js                 Browser demo logic
+main.py                Python application entry point
+detector.py            Face and fatigue detection logic
+alert.py               Audio alert handling
+face_landmarker.task   MediaPipe face landmark model
+requirements.txt       Python dependencies
 ```
+
+## Demo
+
+A verified public deployment URL is not currently listed. Both versions can be run locally using the instructions above.
+
+## Author
+
+**Pulyala Ajay Kumar**
+
+- GitHub: https://github.com/PulyalaAjay
+- LinkedIn: https://www.linkedin.com/in/ajay-kumar-pulyala
+- Portfolio: https://ajay-kumar-portfolio-phi.vercel.app
